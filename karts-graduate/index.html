@@ -168,7 +168,9 @@
         docRef: null,
         setDoc: null,
         serverTimestamp: null,
-        unsubscribe: null
+        unsubscribe: null,
+        user: null,
+        signIn: null
       }
     };
 
@@ -186,7 +188,7 @@
       const categories = categoryPriority.filter(category => rawCategories.includes(category));
 
       return {
-        uid: course.uid || createUid(),
+        uid: course.uid ? String(course.uid) : createUid(),
         name: String(course.name || '').trim(),
         year: Number(course.year),
         semester: Number(course.semester),
@@ -246,6 +248,12 @@
         return;
       }
 
+      // Firestore rules only accept writes from the signed-in owner.
+      if (!state.remote.user) {
+        updateSyncStatus('Local saved · 로그인 필요', 'local');
+        return;
+      }
+
       updateSyncStatus('Syncing...', 'syncing');
 
       try {
@@ -288,6 +296,12 @@
 
     async function seedRemoteCourses(seedCourses) {
       if (state.remote.seeding) return;
+      if (!state.remote.user) {
+        state.courses = seedCourses.map(normalizeCourse);
+        renderAll();
+        setFilter(state.currentFilter);
+        return;
+      }
       state.remote.seeding = true;
       state.courses = seedCourses.map(normalizeCourse);
       await persistCourses();
@@ -308,13 +322,24 @@
           return false;
         }
 
-        const [{ initializeApp }, firestore] = await Promise.all([
+        const [{ initializeApp }, firestore, firebaseAuth] = await Promise.all([
           import('https://www.gstatic.com/firebasejs/11.9.0/firebase-app.js'),
-          import('https://www.gstatic.com/firebasejs/11.9.0/firebase-firestore.js')
+          import('https://www.gstatic.com/firebasejs/11.9.0/firebase-firestore.js'),
+          import('https://www.gstatic.com/firebasejs/11.9.0/firebase-auth.js')
         ]);
 
         const app = initializeApp(firebaseConfig);
         const db = firestore.getFirestore(app);
+
+        // Anyone can read; only the owner (Google sign-in, uid checked in
+        // firestore.rules) can write. Click the sync label to sign in.
+        const auth = firebaseAuth.getAuth(app);
+        state.remote.signIn = () => firebaseAuth.signInWithPopup(auth, new firebaseAuth.GoogleAuthProvider());
+        firebaseAuth.onAuthStateChanged(auth, user => {
+          state.remote.user = user;
+          const status = document.getElementById('sync-status');
+          status.title = user ? `${user.email || 'signed in'} 로 로그인됨` : '클릭해서 로그인하면 클라우드에 저장됩니다';
+        });
         const collectionPath = firebaseSettings.collectionPath || 'snuGraduateTrackers';
         const documentId = firebaseSettings.documentId || 'default';
 
@@ -366,17 +391,32 @@
       card.dataset.uid = course.uid;
       card.draggable = true;
 
-      const tags = course.categories
-        .map(category => `<span class="card-type-tag" title="${category}">${shortCategoryLabels[category] || category}</span>`)
-        .join('');
+      // Course data can come from Firestore, so build the card with DOM APIs
+      // (textContent) instead of innerHTML to keep stored text from running as HTML.
+      const header = document.createElement('div');
+      header.className = 'card-header';
 
-      card.innerHTML = `
-        <div class="card-header">
-          <span class="card-tags">${tags}</span>
-          <span class="card-credits">${course.credits}학점</span>
-        </div>
-        <div class="card-name">${course.name}</div>
-      `;
+      const tags = document.createElement('span');
+      tags.className = 'card-tags';
+      course.categories.forEach(category => {
+        const tag = document.createElement('span');
+        tag.className = 'card-type-tag';
+        tag.title = category;
+        tag.textContent = shortCategoryLabels[category] || category;
+        tags.appendChild(tag);
+      });
+
+      const credits = document.createElement('span');
+      credits.className = 'card-credits';
+      credits.textContent = `${course.credits}학점`;
+
+      header.append(tags, credits);
+
+      const name = document.createElement('div');
+      name.className = 'card-name';
+      name.textContent = course.name;
+
+      card.append(header, name);
 
       card.addEventListener('click', () => {
         if (state.suppressClick) return;
@@ -711,6 +751,16 @@
         event.clientY <= rect.bottom + padding;
 
       trashDropzone.classList.toggle('drag-near', isNear);
+    });
+
+    document.getElementById('sync-status').addEventListener('click', async () => {
+      if (!state.remote.signIn || state.remote.user) return;
+      try {
+        await state.remote.signIn();
+        updateSyncStatus('Signed in', 'online');
+      } catch (error) {
+        console.warn('Sign-in failed.', error);
+      }
     });
 
     async function bootTracker() {

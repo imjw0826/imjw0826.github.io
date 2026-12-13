@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// Firestore rules for the snu-graduate / karts-graduate trackers
+// (Firebase project: snu-graduate-ebfdd).
+//
+// - Anyone may read a tracker document (the pages are public).
+// - Only the owner of each document may write it, after Google sign-in.
+// - Everything else is denied.
+//
+// Before deploying, replace the REPLACE_WITH_..._UID placeholders with the
+// real Firebase Auth uids (Firebase console > Authentication > Users).
+// Deploy: cd firebase && firebase deploy --only firestore:rules --project snu-graduate-ebfdd
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function owners() {
+      return {
+        'default': 'REPLACE_WITH_SNU_OWNER_UID',
+        'jiwon-park': 'REPLACE_WITH_KARTS_OWNER_UID'
+      };
+    }
+
+    function isOwner(docId) {
+      return request.auth != null
+        && owners().get(docId, '') == request.auth.uid
+        && !request.auth.uid.matches('REPLACE_WITH_.*');
+    }
+
+    function validTracker() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['courses', 'updatedAt'])
+        && data.courses is list
+        && data.courses.size() <= 300;
+    }
+
+    match /snuGraduateTrackers/{docId} {
+      allow read: if true;
+      allow create, update: if isOwner(docId) && validTracker();
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
