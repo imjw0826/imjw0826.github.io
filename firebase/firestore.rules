@@ -7,16 +7,17 @@ rules_version = '2';
 // - Only the owner of each document may write it, after Google sign-in.
 // - Everything else is denied.
 //
-// Before deploying, replace the REPLACE_WITH_..._UID placeholders with the
-// real Firebase Auth uids (Firebase console > Authentication > Users).
+// The owner uids below are public identifiers, not secrets. To change an
+// owner, copy the new uid from Firebase console > Authentication > Users.
+// The isOwner() guard still rejects any leftover REPLACE_WITH_... placeholder.
 // Deploy: cd firebase && firebase deploy --only firestore:rules --project snu-graduate-ebfdd
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function owners() {
       return {
-        'default': 'REPLACE_WITH_SNU_OWNER_UID',
-        'jiwon-park': 'REPLACE_WITH_KARTS_OWNER_UID'
+        'default': 'K6fVfdQ9ATcjDFRdWJPWcjiZhBq2',
+        'jiwon-park': 'K6fVfdQ9ATcjDFRdWJPWcjiZhBq2'
       };
     }
 
