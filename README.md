@@ -36,7 +36,6 @@ python3 -m http.server 8000
 
 2026-12-23
 
-- Projects 카드 6개(Exercise Library, Mechanical Research Atlas, SNU Campus 3D, Subscription Checklist, CED Robocon, Chongmu)의 그림을 실제 화면 사진으로 바꿨습니다. 사진은 `assets/img/projects/`에 WebP로 있습니다.
 - 확인용으로 만들었던 블로그 글(markdown-test)과 그 이미지를 지웠습니다. 주소에 글을 지정하지 않으면 가장 최근 글을 보여 줍니다.
 
 2026-11-09

@@ -271,14 +271,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 }
 
 .thumb svg { width: 100%; height: 100%; display: block; }
-.thumb-shot { background: var(--paper, #fff); }
-.thumb-shot img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: top left;
-}
 
 /* ── Timeline (home) ───────────────── */
 .split-2 {
