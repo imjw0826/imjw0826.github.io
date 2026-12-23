@@ -83,7 +83,7 @@
 
       const resolvePost = async () => {
         const params = new URLSearchParams(window.location.search);
-        const slug = params.get('slug') || 'markdown-test';
+        const slug = params.get('slug') || '';
         let meta = {
           slug,
           title: slug.replace(/-/g, ' '),
