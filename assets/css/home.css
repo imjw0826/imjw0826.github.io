@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: 'Blog Korean';
-  src: url('../fonts/noto-serif-kr-600.woff2') format('woff2');
+  src: url('../fonts/noto-sans-kr-600.woff2') format('woff2');
   /* Use the same SemiBold face for Korean across regular text and headings. */
   font-weight: 400 600;
   font-display: swap;
