@@ -7,7 +7,7 @@
 ## 2. 기술 스택
 
 - **웹사이트:** HTML, CSS, JavaScript (빌드 과정 없는 정적 사이트)
-- **블로그 렌더링:** marked, highlight.js, MathJax
+- **블로그 렌더링:** markdown-it, highlight.js, KaTeX
 - **이수 현황 페이지:** Firebase
 - **배포:** GitHub Pages
 
@@ -30,7 +30,9 @@ cd imjw0826.github.io
 python3 -m http.server 8000
 ```
 
-블로그 글은 `posts/`에 마크다운 파일을 추가하고 `posts/index.json`에 등록합니다.
+Blog에서 글쓰기를 누르고 비밀번호를 입력하면 마크다운 편집기가 열립니다. 비밀번호는 브라우저에서만 확인하므로 보안 인증으로 사용할 수 없습니다. 초안 한 개가 현재 브라우저에 저장됩니다. 사진을 첨부하거나 붙여 넣을 수 있고, 수식은 `$...$` 또는 `$$...$$`로 입력합니다.
+
+공개하려면 **.md 저장**으로 사진을 포함한 파일을 내려받아 `posts/<slug>.md`로 추가하고 `posts/index.json`에 같은 slug와 제목, 날짜, 태그, 요약을 등록한 뒤 GitHub Pages에 배포합니다.
 
 ## 4. 최근 업데이트
 

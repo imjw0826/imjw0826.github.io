@@ -1,0 +1,48 @@
+[hidden] { display: none !important; }
+.writing-row, .tools, .editor-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+button, input, textarea { font: inherit; color: inherit; }
+button {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 6px 14px;
+  background: var(--surface);
+  cursor: pointer;
+}
+button:hover { background: var(--accent-soft); }
+.primary { background: var(--accent); color: white; border-color: transparent; }
+.primary:hover { background: var(--accent-ink); }
+dialog {
+  margin: auto;
+  width: min(340px, 92vw);
+  border: 0;
+  border-radius: 16px;
+  padding: 26px;
+  color: var(--ink);
+}
+dialog::backdrop { background: #111a1544; backdrop-filter: blur(4px); }
+dialog label { font-size: 17px; font-weight: 600; }
+dialog input { width: 100%; margin: 14px 0 6px; padding: 9px; border: 1px solid var(--line); border-radius: 8px; outline-color: var(--accent); }
+dialog p { min-height: 28px; color: #a23030; }
+.tools { justify-content: flex-end; }
+#editor { padding: 0; overflow: hidden; }
+#editor .tools { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+#download { margin-left: auto; }
+.panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.panes > div { padding: 18px 20px; }
+.panes > div + div { border-left: 1px solid var(--line); }
+.panes label, .panes h2 { display: block; font: 600 14px/22px var(--serif); color: var(--accent); margin-bottom: 12px; }
+#source, #preview { display: block; width: 100%; height: max(320px, 46vh); overflow: auto; }
+#source { resize: none; border: none; font: 14px/1.8 var(--mono); outline-color: var(--accent-mid); outline-offset: 5px; }
+#preview > :first-child { margin-top: 0; }
+.editor-foot { padding: 12px 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-soft); }
+@media (max-width: 680px) {
+  .panes { grid-template-columns: minmax(0, 1fr); }
+  .panes > div + div { border: none; border-top: 1px solid var(--line); }
+  #source, #preview { height: 32vh; }
+  button { padding: 6px 9px; }
+}

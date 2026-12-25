@@ -1,5 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&display=swap');
 
+@font-face {
+  font-family: 'Blog Korean';
+  src: local('산돌명조'), local('Sandoll Myeongjo'), local('Sandoll Myungjo'),
+       local('산돌명조 M'), local('SDMyungjo-Medium'), local('AppleMyungjo'),
+       local('Batang'), local('Noto Serif CJK KR');
+  unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF;
+}
+
 :root {
   --bg: #f4f4f2;
   --surface: #ffffff;
@@ -11,9 +19,9 @@
   --accent-ink: #245840;
   --accent-soft: rgba(46, 110, 78, 0.07);
   --accent-mid: rgba(46, 110, 78, 0.16);
-  --serif: 'Fraunces', 'Times New Roman', serif;
-  --sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  --mono: ui-monospace, 'SF Mono', Menlo, 'Courier New', monospace;
+  --serif: 'Blog Korean', 'Fraunces', 'Times New Roman', serif;
+  --sans: 'Blog Korean', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono: 'Blog Korean', ui-monospace, 'SF Mono', Menlo, 'Courier New', monospace;
 
   /* legacy alias — some embedded SVGs reference these */
   --c: var(--accent);
@@ -157,27 +165,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
   color: currentColor;
 }
 
-.head-social {
-  justify-self: end;
-  display: flex;
-  gap: 4px;
-}
-
-.head-social a {
-  width: 30px;
-  height: 30px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  color: #5d5d64;
-  transition: background 0.15s, color 0.15s;
-}
-
-.head-social a:hover { background: #e9e9e5; color: var(--ink); }
-
-.head-social svg { width: 16px; height: 16px; color: currentColor; }
-
 /* ── Page shell ─────────────────────────── */
 .page {
   width: min(880px, 92vw);
@@ -187,14 +174,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
   display: flex;
   flex-direction: column;
   gap: 40px;
-}
-
-.site-foot {
-  text-align: center;
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  padding: 26px;
 }
 
 /* ── Shared primitives ──────────────────── */
@@ -633,3 +612,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
   .seg-nav a { padding: 7px 13px; }
   .seg-nav svg { width: 16px; height: 16px; }
 }
+
+.markdown { overflow-wrap: anywhere; }
+.markdown .katex-display { overflow-x: auto; padding-block: 4px; }
+.markdown .katex svg { color: inherit; }
