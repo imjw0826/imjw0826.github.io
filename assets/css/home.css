@@ -2,13 +2,7 @@
 
 @font-face {
   font-family: 'Blog Korean';
-  src: local('Sandoll MyeongjoNeo1 SemiBold'), local('Sandoll MyeongjoNeo1 05 SemiBold'),
-       local('Sandoll 명조Neo1 05 SemiBold'), local('SDMyeongjoNeo1-SemiBold'),
-       local('SDMyungjoNeo1-SemiBold'), local('산돌명조 SemiBold'),
-       local('Sandoll Myeongjo SemiBold'), local('Sandoll Myungjo SemiBold'),
-       local('Noto Serif KR SemiBold'), local('NotoSerifKR-SemiBold'),
-       url('../fonts/noto-serif-kr-600.woff2') format('woff2'),
-       local('AppleMyungjo'), local('Batang'), local('Noto Serif CJK KR');
+  src: url('../fonts/noto-serif-kr-600.woff2') format('woff2');
   /* Use the same SemiBold face for Korean across regular text and headings. */
   font-weight: 400 600;
   font-display: swap;
