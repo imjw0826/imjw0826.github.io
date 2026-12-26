@@ -1,11 +1,4 @@
 @font-face {
-  font-family: Inter;
-  src: url('../fonts/inter-latin.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
   font-family: 'JetBrains Mono';
   src: url('../fonts/jetbrains-mono-latin.woff2') format('woff2');
   font-display: swap;
@@ -31,7 +24,7 @@ body {
   --ink: #191918;
   --muted: #6e6e6d;
   --line: #dededb;
-  --reading: 'Ivar Text', 'IvarText', Inter, 'Reading Korean', system-ui, sans-serif;
+  --reading: 'Sentient', 'Reading Korean', Georgia, serif;
   --code: 'JetBrains Mono', 'Reading Korean', monospace;
   --column: 720px;
 }

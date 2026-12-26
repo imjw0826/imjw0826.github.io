@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&display=swap');
-
 @font-face {
   font-family: 'Blog Korean';
   src: url('../fonts/noto-sans-kr-500.woff2') format('woff2');
@@ -20,9 +18,7 @@
   --accent-ink: #245840;
   --accent-soft: rgba(46, 110, 78, 0.07);
   --accent-mid: rgba(46, 110, 78, 0.16);
-  --serif: 'Blog Korean', 'Fraunces', 'Times New Roman', serif;
-  --sans: 'Blog Korean', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  --mono: 'Blog Korean', ui-monospace, 'SF Mono', Menlo, 'Courier New', monospace;
+  --site-font: 'Sentient', 'Blog Korean', Georgia, serif;
 
   /* legacy alias — some embedded SVGs reference these */
   --c: var(--accent);
@@ -33,7 +29,7 @@
 html { scrollbar-gutter: stable; }
 
 body {
-  font-family: var(--sans);
+  font-family: var(--site-font);
   font-size: 13.5px;
   line-height: 1.65;
   background: var(--bg);
@@ -70,9 +66,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 
 .wordmark {
   justify-self: start;
-  font-family: var(--serif);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
@@ -137,7 +132,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
   padding: 6px 15px;
   border-radius: 999px;
   font-size: 12.5px;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.01em;
   color: #5d5d64;
   transition: color 0.25s ease;
@@ -186,9 +181,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 }
 
 .label {
-  font-family: var(--mono);
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
@@ -197,9 +191,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 .label.accent { color: var(--accent); }
 
 .page-title {
-  font-family: var(--serif);
   font-size: 26px;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.015em;
   line-height: 1.15;
 }
@@ -214,9 +207,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 .hero { padding-top: 12px; }
 
 .hero h1 {
-  font-family: var(--serif);
   font-size: 23px;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.015em;
   line-height: 1.3;
 }
@@ -279,7 +271,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 }
 
 .career-year {
-  font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.1em;
   color: var(--muted);
@@ -287,9 +278,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 }
 
 .career-item h3 {
-  font-family: var(--serif);
   font-size: 14.5px;
-  font-weight: 600;
+  font-weight: 400;
   margin: 2px 0;
 }
 
@@ -310,7 +300,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
   border-radius: 10px;
   padding: 8px 11px;
   font-size: 11.5px;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--ink-soft);
 }
 
@@ -342,9 +332,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 .project-card:hover { border-color: var(--accent); }
 
 .project-card h3 {
-  font-family: var(--serif);
   font-size: 16.5px;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.01em;
 }
 
@@ -360,7 +349,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 }
 
 .stack {
-  font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -371,7 +359,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -389,7 +376,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 .status.live { color: var(--accent); }
 .status.live::before { background: #34c759; }
 
-.open-link { font-size: 12px; font-weight: 500; }
+.open-link { font-size: 12px; font-weight: 400; }
 
 .channel-list {
   display: flex;
@@ -426,19 +413,17 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 .channel .ch-icon svg { width: 17px; height: 17px; stroke-width: 1.7; }
 
 .channel .ch-label {
-  font-family: var(--mono);
   font-size: 9.5px;
   letter-spacing: 0.12em;
   color: var(--muted);
   text-transform: uppercase;
 }
 
-.channel .ch-value { font-size: 13.5px; font-weight: 500; overflow-wrap: anywhere; }
+.channel .ch-value { font-size: 13.5px; font-weight: 400; overflow-wrap: anywhere; }
 
 .channel .arrow { margin-left: auto; color: var(--muted); font-size: 13px; }
 
 .loc-line {
-  font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: 0.06em;
   color: var(--muted);

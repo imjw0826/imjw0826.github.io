@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Inter:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -29,7 +29,7 @@
   --color-cross-text: #5f3dc4;
   --color-accent: #d6336c;
   --font-ko: 'Noto Sans KR', sans-serif;
-  --font-en: 'Inter', sans-serif;
+  --font-en: 'Sentient', var(--font-ko);
 }
 
 html {
@@ -38,7 +38,7 @@ html {
 
 body {
   min-height: 100vh;
-  font-family: var(--font-ko);
+  font-family: var(--font-en);
   color: var(--color-text);
   background:
     radial-gradient(circle at top left, rgba(255, 182, 213, 0.55), transparent 30%),

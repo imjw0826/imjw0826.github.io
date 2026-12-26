@@ -35,7 +35,7 @@ dialog p { min-height: 28px; color: #a23030; }
 .panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .panes > div { padding: 18px 20px; }
 .panes > div + div { border-left: 1px solid var(--line); }
-.panes label, .panes > div > h2 { display: block; font: 600 14px/22px var(--reading); color: var(--accent); margin-bottom: 12px; }
+.panes label, .panes > div > h2 { display: block; font: 400 14px/22px var(--reading); color: var(--accent); margin-bottom: 12px; }
 #source, #preview { display: block; width: 100%; height: max(320px, 46vh); overflow: auto; }
 #source { resize: none; border: none; font: 15px/1.65 var(--code); outline-color: var(--accent-mid); outline-offset: 5px; }
 #preview > :first-child { margin-top: 0; }
