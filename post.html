@@ -67,6 +67,8 @@
       const resolvePost = async () => {
         const params = new URLSearchParams(window.location.search);
         const slug = params.get('slug') || '';
+        const preview = params.has('font');
+        const sample = preview && params.has('sample');
         let meta = {
           slug,
           title: slug.replace(/-/g, ' '),
@@ -80,9 +82,12 @@
           meta = posts.find((post) => post.slug === slug) || posts[0] || meta;
         }
 
-        const mdRes = await fetch(`posts/${meta.slug}.md`, { cache: 'no-store' });
+        if (sample) {
+          meta = { title: '한 컷의 길이 — The Length of a Shot', date: '2026-12-26', tags: ['film', 'physics'] };
+        }
+        const mdRes = await fetch(sample ? 'assets/font-sample.md' : `posts/${meta.slug}.md`, { cache: 'no-store' });
         if (!mdRes.ok) {
-          throw new Error(`Could not fetch posts/${meta.slug}.md`);
+          throw new Error('Could not load markdown.');
         }
         const markdown = await mdRes.text();
 
@@ -95,6 +100,10 @@
         renderMarkdown(content, markdown);
         const heading = content.querySelector(':scope > h1:first-child');
         if (heading?.textContent.trim() === meta.title.trim()) heading.remove();
+
+        if (preview) {
+          import('./assets/js/post-fonts.js').then(({ setup }) => setup(params));
+        }
       };
 
       document.addEventListener("DOMContentLoaded", () => resolvePost().catch((error) => {

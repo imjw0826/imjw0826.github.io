@@ -11,7 +11,10 @@
   <link rel="stylesheet" href="assets/css/home.css">
   <link rel="stylesheet" href="assets/css/fonts.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
-  <script defer src="assets/js/fonts.js"></script>
+  <script>
+    if (!new URLSearchParams(location.search).has('cards')) location.replace('post.html?font=1&sample=1');
+  </script>
+  <script type="module" src="assets/js/fonts.js?v=2"></script>
 </head>
 <body>
   <main>
@@ -19,6 +22,7 @@
       <a href="index.html">Jungwon <i>Im</i></a>
       <a href="https://noonnu.cc/index?category_style_ids%5B%5D=2&amp;order_by=pd" target="_blank" rel="noopener">눈누 바탕 인기순 ↗</a>
     </header>
+    <a href="post.html?font=1&amp;sample=1">← 블로그 화면으로</a>
     <h1>Sentient <i>&amp;</i> 바탕체 20종</h1>
     <p class="note">2026. 12. 26. 눈누 인기순 · 목록의 대표 굵기 · 별표를 눌러 비교할 글꼴을 골라보세요.</p>
     <div class="controls">
