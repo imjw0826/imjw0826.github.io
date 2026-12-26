@@ -64,6 +64,24 @@
           "'": '&#39;'
         })[char]);
 
+      function postVideo({ id, title }) {
+        const figure = document.createElement('figure');
+        figure.className = 'post-video';
+        const frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id);
+        frame.title = title;
+        frame.allowFullscreen = true;
+        frame.allow = 'encrypted-media; picture-in-picture';
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        const link = document.createElement('a');
+        link.href = 'https://youtu.be/' + encodeURIComponent(id);
+        link.textContent = title + ' · YouTube ↗';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        figure.append(frame, link);
+        return figure;
+      }
+
       const resolvePost = async () => {
         const params = new URLSearchParams(window.location.search);
         const slug = params.get('slug') || '';
@@ -79,7 +97,8 @@
         const indexRes = await fetch('posts/index.json', { cache: 'no-store' });
         if (indexRes.ok) {
           const posts = await indexRes.json();
-          meta = posts.find((post) => post.slug === slug) || posts[0] || meta;
+          meta = slug ? posts.find((post) => post.slug === slug) : posts[0];
+          if (!meta && !sample) throw new Error('Post not found.');
         }
 
         if (sample) {
@@ -100,6 +119,7 @@
         renderMarkdown(content, markdown);
         const heading = content.querySelector(':scope > h1:first-child');
         if (heading?.textContent.trim() === meta.title.trim()) heading.remove();
+        if (meta.youtube) content.prepend(postVideo(meta.youtube));
 
         if (preview) {
           import('./assets/js/post-fonts.js').then(({ setup }) => setup(params));

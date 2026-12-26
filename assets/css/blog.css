@@ -113,3 +113,6 @@ body {
   .post-title, .markdown h1 { margin-bottom: 18px; }
   .post-header { margin-bottom: 32px; }
 }
+
+.post-video { margin-bottom: 24px; font-size: 14px; color: var(--muted); }
+.post-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; margin-bottom: 8px; }

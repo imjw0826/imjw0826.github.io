@@ -1,13 +1,13 @@
 [
   {
-    "slug": "design-references",
-    "title": "디자인 레퍼런스 모음",
-    "date": "2026-10-30",
-    "tags": [
-      "design",
-      "reference",
-      "motion"
-    ],
-    "excerpt": "transitions.dev, shadcn/ui, Arc UI, Affect UI 등 웹사이트 작업에 참고하는 디자인 자료를 정리하고, transitions.dev의 모션 토큰과 규칙을 SNU Graduate Tracker에 적용한 과정을 남깁니다."
+    "slug": "too-many-interests",
+    "title": "too many interests?",
+    "date": "2026-12-20",
+    "tags": ["잡담"],
+    "excerpt": "공학과 경영부터 영화, 음악, 커피까지. 돈벌이가 될 일, 몰두하게 되는 일, 언젠가 배워 보고 싶은 일로 내 관심사를 나눠 봤다.",
+    "youtube": {
+      "id": "Jq-3EtFDjbs",
+      "title": "Career Strategy For People With Too Many Interests"
+    }
   }
 ]
