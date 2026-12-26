@@ -1,0 +1,114 @@
+@font-face {
+  font-family: Inter;
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Reading Korean';
+  src: url('../fonts/noto-sans-kr-400.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF;
+}
+
+@font-face {
+  font-family: 'Reading Korean';
+  src: url('../fonts/noto-sans-kr-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF;
+}
+
+body {
+  --bg: #fafaf8;
+  --ink: #191918;
+  --muted: #6e6e6d;
+  --line: #dededb;
+  --reading: Inter, 'Reading Korean', system-ui, sans-serif;
+  --code: 'JetBrains Mono', 'Reading Korean', monospace;
+  --column: 720px;
+}
+.site-head { background: rgb(250 250 248 / 85%); }
+.page {
+  width: min(1040px, 100% - 40px);
+  padding-block: 64px 96px;
+  font-family: var(--reading);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.page:has(#editor:not([hidden])) { width: min(1522px, 100% - 40px); }
+.page-title, .post-title, .markdown h1 {
+  font: 400 46px/1.1 var(--reading);
+  letter-spacing: -0.03em;
+  margin-bottom: 28px;
+  text-wrap: balance;
+}
+.page-title { margin: 0; }
+.page-intro, .post-meta, .post-item .meta, .back-link {
+  font: 400 15px/1.65 var(--reading);
+  color: var(--muted);
+}
+.post-meta, .post-item .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.post-meta { justify-content: flex-end; }
+.post-header, .post-item { border-bottom: 1px solid var(--line); padding-bottom: 22px; }
+.post-header { margin-bottom: 48px; }
+.back-link { display: inline-block; margin-bottom: 20px; }
+.back-link:hover, .post-item:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.post-item { display: block; color: inherit; padding-top: 28px; }
+.post-item:hover { color: inherit; }
+.post-item h3, .markdown h2 {
+  font: 500 22px/1.3 var(--reading);
+  letter-spacing: -0.015em;
+  margin: 12px 0;
+}
+
+.post-shell > .markdown, .post-list { max-width: var(--column); width: 100%; margin-inline: auto; }
+.markdown, .post-item .excerpt {
+  font: 400 17px/1.65 var(--reading);
+  color: var(--ink);
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+.markdown h2 { margin-top: 72px; }
+.markdown h3, .markdown h4 { font-weight: 500; line-height: 1.35; margin: 40px 0 12px; }
+.markdown h3 { font-size: 19px; }
+.markdown > :first-child { margin-top: 0; }
+.markdown p, .markdown ul, .markdown ol { margin-bottom: 20px; }
+.markdown ul, .markdown ol { padding-left: 20px; }
+.markdown li { margin-bottom: 8px; }
+.markdown strong { font-weight: 500; }
+.markdown a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.markdown a:hover { color: var(--accent); }
+.markdown blockquote { border-left: 2px solid var(--line); padding-left: 18px; color: var(--muted); }
+.markdown code { font: 14px var(--code); background: #f2f2f0; border-radius: 4px; padding: 1px 5px; }
+.markdown pre {
+  font: 13.5px/1.65 var(--code);
+  background: #f2f2f0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  margin-bottom: 24px;
+  border-radius: 10px;
+}
+.markdown pre code, .markdown pre code.hljs { font: inherit; background: transparent; padding: 0; }
+.markdown hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+.markdown img { display: block; max-width: 100%; margin: 24px auto; border-radius: 14px; }
+.markdown table { border-collapse: collapse; width: 100%; margin-bottom: 24px; font-size: 15px; }
+.markdown th, .markdown td { border-bottom: 1px solid var(--line); padding: 10px; text-align: left; }
+.markdown th { font-weight: 500; }
+.markdown .katex-display { overflow-x: auto; padding-block: 4px; }
+.markdown .katex svg { color: inherit; }
+
+@media (max-width: 760px) {
+  html { scrollbar-gutter: auto; }
+  .page { padding-top: 28px; }
+  .page-title, .post-title, .markdown h1 { font-size: 32px; }
+  .post-title, .markdown h1 { margin-bottom: 18px; }
+  .post-header { margin-bottom: 32px; }
+}

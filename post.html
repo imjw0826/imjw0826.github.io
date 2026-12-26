@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="assets/css/home.css" />
+    <link rel="stylesheet" href="assets/css/blog.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.1/dist/markdown-it.min.js"></script>
@@ -90,7 +91,10 @@
         document.getElementById('post-meta').innerHTML =
           `<span>${escapeHtml(meta.date)}</span><span>${escapeHtml((meta.tags || []).join(' · '))}</span>`;
 
-        renderMarkdown(document.getElementById('post-content'), markdown);
+        const content = document.getElementById('post-content');
+        renderMarkdown(content, markdown);
+        const heading = content.querySelector(':scope > h1:first-child');
+        if (heading?.textContent.trim() === meta.title.trim()) heading.remove();
       };
 
       document.addEventListener("DOMContentLoaded", () => resolvePost().catch((error) => {

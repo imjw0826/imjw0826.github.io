@@ -391,48 +391,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 
 .open-link { font-size: 12px; font-weight: 500; }
 
-/* ── Blog page ──────────────────────────── */
-.post-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.post-item {
-  display: block;
-  padding: 18px 16px;
-  margin: 0 -16px;
-  border-radius: 12px;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
-  transition: background 0.15s;
-}
-
-.post-item:hover { background: var(--surface); color: var(--ink); }
-
-.post-item:last-child { border-bottom: none; }
-
-.post-item .meta {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  text-transform: uppercase;
-  display: flex;
-  gap: 10px;
-}
-
-.post-item h3 {
-  font-family: var(--serif);
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  margin: 4px 0 3px;
-}
-
-.post-item .excerpt { font-size: 12.5px; color: var(--ink-soft); max-width: 64ch; }
-
-.empty-note { color: var(--muted); font-size: 12.5px; }
-
 .channel-list {
   display: flex;
   flex-direction: column;
@@ -487,107 +445,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
   text-align: center;
 }
 
-/* ── Post page (markdown) ───────────────── */
-.post-shell { max-width: 720px; margin: 0 auto; width: 100%; }
-
-.post-header { margin-bottom: 26px; }
-
-.post-title {
-  font-family: var(--serif);
-  font-size: 27px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-  margin: 6px 0 8px;
-}
-
-.post-meta {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-  text-transform: uppercase;
-  display: flex;
-  gap: 14px;
-}
-
-.back-link { font-size: 12px; font-weight: 500; }
-
-.markdown { font-size: 14px; line-height: 1.75; color: var(--ink); }
-
-.markdown h1, .markdown h2, .markdown h3, .markdown h4 {
-  font-family: var(--serif);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-}
-
-.markdown h1 { font-size: 24px; margin: 10px 0 16px; }
-.markdown h2 { font-size: 19px; margin: 26px 0 10px; }
-.markdown h3 { font-size: 16px; margin: 20px 0 8px; }
-.markdown h4 { font-size: 14px; margin: 16px 0 8px; }
-
-.markdown p { margin: 0 0 13px; color: var(--ink-soft); }
-
-.markdown a { border-bottom: 1px solid var(--accent-mid); }
-
-.markdown strong { font-weight: 650; color: var(--ink); }
-
-.markdown ul, .markdown ol { margin: 0 0 13px; padding-left: 22px; color: var(--ink-soft); }
-.markdown li { margin-bottom: 5px; }
-.markdown li::marker { color: var(--accent); }
-
-.markdown blockquote {
-  border-left: 2px solid var(--accent);
-  padding: 2px 0 2px 15px;
-  margin: 0 0 13px;
-  color: var(--ink-soft);
-  font-style: italic;
-}
-
-.markdown code {
-  font-family: var(--mono);
-  font-size: 12px;
-  background: #efefec;
-  border-radius: 5px;
-  padding: 2px 6px;
-}
-
-.markdown pre {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 14px 16px;
-  overflow-x: auto;
-  margin: 0 0 13px;
-  line-height: 1.55;
-}
-
-.markdown pre code { background: transparent; padding: 0; font-size: 12px; }
-
-.markdown hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
-
-.markdown img {
-  max-width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  display: block;
-  margin: 12px 0;
-}
-
-.markdown table { border-collapse: collapse; width: 100%; margin: 0 0 13px; font-size: 13px; }
-
-.markdown th, .markdown td { border: 1px solid var(--line); padding: 7px 11px; text-align: left; }
-
-.markdown th {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: var(--accent-soft);
-}
-
 /* ── Responsive ─────────────────────────── */
 @media (max-width: 760px) {
   .site-head {
@@ -613,7 +470,3 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
   .seg-nav a { padding: 7px 13px; }
   .seg-nav svg { width: 16px; height: 16px; }
 }
-
-.markdown { overflow-wrap: anywhere; }
-.markdown .katex-display { overflow-x: auto; padding-block: 4px; }
-.markdown .katex svg { color: inherit; }
