@@ -44,7 +44,6 @@ body {
   overflow-wrap: anywhere;
   word-break: keep-all;
 }
-.page:has(#editor:not([hidden])) { width: min(1522px, 100% - 40px); }
 .page-title, .post-title, .markdown h1 {
   font: 400 46px/1.1 var(--reading);
   letter-spacing: -0.03em;

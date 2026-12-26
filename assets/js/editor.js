@@ -33,9 +33,13 @@ if (writing) {
 
 function startEditor() {
   document.title = '글쓰기 — Jungwon Im';
-  byId('write').hidden = true;
+  byId('blog-intro').hidden = true;
+  const toggle = byId('preview-toggle');
+  const editor = byId('editor');
+  const post = byId('draft-post');
+  toggle.hidden = false;
   byId('blog-list').hidden = true;
-  byId('editor').hidden = false;
+  editor.hidden = false;
   const source = byId('source');
   const status = byId('status');
   const key = 'blog-draft-v1';
@@ -72,13 +76,52 @@ function startEditor() {
   function update() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(save, 300);
+    resizeSource();
+    if (!post.hidden) renderPreview();
+  }
+
+  function resizeSource() {
+    if (editor.hidden) return;
+    const y = window.scrollY;
+    source.style.height = 'auto';
+    source.style.height = source.scrollHeight + 'px';
+    window.scrollTo(0, y);
+  }
+
+  function renderPreview() {
     const preview = byId('preview');
     renderMarkdown(preview, markdown(true));
+    const heading = preview.querySelector(':scope > h1:first-child');
+    byId('draft-title').textContent = heading?.textContent.trim() || '제목 없음';
+    heading?.remove();
+    byId('draft-date').textContent = new Date().toLocaleDateString('sv-SE');
     for (const image of preview.querySelectorAll('img[src^="#photo-"]')) {
       const url = photos[image.getAttribute('src').slice(1)];
       if (url) image.src = url;
     }
   }
+
+  let editScroll = 0;
+  toggle.onclick = () => {
+    if (post.hidden) {
+      editScroll = window.scrollY;
+      renderPreview();
+      editor.hidden = true;
+      post.hidden = false;
+      toggle.textContent = '편집';
+      window.scrollTo(0, 0);
+    } else {
+      post.hidden = true;
+      editor.hidden = false;
+      toggle.textContent = '미리보기';
+      resizeSource();
+      source.focus({ preventScroll: true });
+      window.scrollTo(0, editScroll);
+    }
+  };
+  window.addEventListener('resize', resizeSource);
+  document.fonts.ready.then(resizeSource);
+
   function insert(text, selection, length) {
     const start = source.selectionStart;
     source.setRangeText(text, start, source.selectionEnd, 'end');
