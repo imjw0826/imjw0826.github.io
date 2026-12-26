@@ -5,6 +5,14 @@
 }
 
 @font-face {
+  font-family: 'KoPub Batang';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611021659@webfont-32/webfont-32/KoPubBatang-Regular.woff2') format('woff2');
+  font-weight: 400 500;
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF;
+}
+
+@font-face {
   font-family: 'Reading Korean';
   src: url('../fonts/noto-sans-kr-400.woff2') format('woff2');
   font-display: swap;
@@ -24,8 +32,8 @@ body {
   --ink: #191918;
   --muted: #6e6e6d;
   --line: #dededb;
-  --reading: 'Sentient', 'Reading Korean', Georgia, serif;
-  --code: 'JetBrains Mono', 'Reading Korean', monospace;
+  --reading: 'Sentient', 'KoPub Batang', 'Reading Korean', Georgia, serif;
+  --code: 'JetBrains Mono', 'KoPub Batang', 'Reading Korean', monospace;
   --column: 720px;
 }
 .site-head { background: rgb(250 250 248 / 85%); }

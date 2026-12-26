@@ -23,7 +23,7 @@ export function setup(params) {
   const status = panel.querySelector('span');
   const toggle = panel.querySelector('.switch-post');
   toggle.textContent = params.has('sample') ? '기존 글' : '예시 글';
-  select.add(new Option('현재 · Noto Sans KR', '0'));
+  select.add(new Option('현재 · KoPub바탕', '0'));
   fonts.forEach(([name], i) => select.add(new Option(String(i + 1).padStart(2, '0') + ' · ' + name, i + 1)));
   const faces = new Map();
   const post = document.querySelector('.post-shell');
