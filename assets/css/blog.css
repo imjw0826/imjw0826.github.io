@@ -31,7 +31,7 @@ body {
   --ink: #191918;
   --muted: #6e6e6d;
   --line: #dededb;
-  --reading: Inter, 'Reading Korean', system-ui, sans-serif;
+  --reading: 'Ivar Text', 'IvarText', Inter, 'Reading Korean', system-ui, sans-serif;
   --code: 'JetBrains Mono', 'Reading Korean', monospace;
   --column: 720px;
 }
