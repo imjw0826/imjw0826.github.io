@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>바탕체 20종 비교 — Jungwon Im</title>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=sentient@400,401&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script defer src="assets/js/fonts.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="index.html">Jungwon <i>Im</i></a>
+      <a href="https://noonnu.cc/index?category_style_ids%5B%5D=2&amp;order_by=pd" target="_blank" rel="noopener">눈누 바탕 인기순 ↗</a>
+    </header>
+    <h1>Sentient <i>&amp;</i> 바탕체 20종</h1>
+    <p class="note">2026. 12. 26. 눈누 인기순 · 목록의 대표 굵기 · 별표를 눌러 비교할 글꼴을 골라보세요.</p>
+    <div class="controls">
+      <div class="tabs">
+        <button id="all" aria-pressed="true">전체 20</button>
+        <button id="saved" aria-pressed="false">★ 선택 0</button>
+      </div>
+      <label>본문 <input type="range" min="14" max="24" value="17" id="size"><output for="size">17px</output></label>
+      <button id="wide" aria-pressed="false">블로그 폭</button>
+    </div>
+    <p id="empty" hidden>전체 목록에서 별표를 누르면 이곳에서 선택한 글꼴만 비교할 수 있어요.</p>
+    <div id="samples"></div>
+  </main>
+  <template>
+    <article>
+      <div class="caption">
+        <span class="rank"></span><a target="_blank" rel="noopener"></a>
+        <small></small>
+        <button class="star" aria-pressed="false">☆</button>
+      </div>
+      <section>
+        <h2>한 컷의 길이 <i lang="en">The Length of a Shot</i></h2>
+        <p>서울의 늦은 오후, 창가에 걸린 추를 24 fps로 찍었다. 편집 화면에서 영상을 한 프레임씩 넘기다 보니, 진자가 방향을 바꾸는 순간에는 시간이 잠깐 멈춘 듯했다.</p>
+        <p lang="en">At either end of the swing, the pendulum seems to <i>hold its breath</i>.</p>
+        <div class="formula"></div>
+        <p>작은 각도로 흔들리는 진자의 주기 T는 줄의 길이 L에 따라 달라진다. 줄을 네 배로 늘리면 한 번 왕복하는 시간은 두 배가 된다. 같은 장면을 슬로 모션으로 담고 싶어 이번엔 카메라 대신 줄의 길이를 바꿨다.</p>
+      </section>
+    </article>
+  </template>
+</body>
+</html>
